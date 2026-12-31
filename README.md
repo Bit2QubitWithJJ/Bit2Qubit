@@ -1,24 +1,31 @@
-# Bit2Qubit · Inside TLS 01
+# Bit2Qubit · Inside TLS
 
-Jijo John’s interactive explanation of a browser request and response. Choose a product and press Enter or Play. Compare the DNS lookup with the HTTP request for the other product. All exchanges are simulated. No database, API keys or external assets are required.
+Jijo John’s illustrated lessons on networking and secure communication. Each exercise runs independently and uses simulated data.
 
-## Publish free on Streamlit Community Cloud
+| Lesson | Exercise source | Streamlit main file | Suggested subdomain |
+|---|---|---|---|
+| 01 · What happens when you type a URL into your browser? | day01/app.py | app.py for the existing app | bit2qubitday1 |
+| 02 · The journey of a packet | day02/app.py | day02/app.py | bit2qubitday2 |
+| 03 · Why did we move from HTTP to HTTPS? | day03/app.py | day03/app.py | bit2qubitday3 |
 
-1. Extract the ZIP. Create a new repository at https://github.com/new. Choose Public if you want both the code and the app to be public.
-2. Upload app.py and requirements.txt to the root of the repository using Add file → Upload files. Commit the changes to main. You can also include .streamlit/config.toml for the theme, README.md and test_app.py. Do not upload the ZIP in place of the extracted files.
-3. Go to https://share.streamlit.io and connect GitHub. Choose Create app and deploy from GitHub. Select your repository, branch main and file path app.py.
-4. Choose an available subdomain, for example bit2qubit-inside-tls. Choose Python 3.12 under Advanced settings to match the tested environment. Click Deploy.
-5. Check the app’s sharing settings and open its URL in a private window before posting to LinkedIn. If the app has slept after 12 hours without traffic, wake it up before sharing.
+The root app.py is a small launcher for the original deployment. Make all Day 1 changes in day01/app.py. For a brand-new deployment, day01/app.py also runs directly.
 
-[Deployment guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy) · [Hosting limits](https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app)
+## Local testing
 
-## Run locally
+With Python 3.12, run these commands from the repository root.
 
-From the extracted folder, with Python 3.12 installed, run the following in a terminal.
-
-```sh
+```powershell
 python -m pip install -r requirements.txt
-python -m streamlit run app.py
+python test_app.py
+python -m streamlit run day01/app.py
 ```
 
-To run the optional Streamlit tests, use `python test_app.py`.
+Replace day01 with day02 or day03 for the other exercises.
+
+## Publishing
+
+Use the existing GitHub repository and main branch. Deploy each new exercise separately on Streamlit Community Cloud. All exercises use the shared requirements.txt. Choose an available subdomain and check the link in a private window before sharing.
+
+Serve the docs folder using GitHub Pages. The Day 1 article links to https://bit2qubitday1.streamlit.app/. The homepage marks later articles as planned. Add docs/day-02/index.html when the article is ready and link it from docs/index.html.
+
+For each future lesson, add dayNN/app.py and the corresponding article at docs/day-NN/index.html. Deploy only the new app and update the homepage. Keep unpublished work outside the public repository.

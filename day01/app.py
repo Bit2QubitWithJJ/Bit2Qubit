@@ -2,6 +2,7 @@
 from time import monotonic
 
 import streamlit as st
+st.set_page_config(page_title="Bit2Qubit · Day 01", layout="centered")
 
 s = st.session_state
 s.setdefault("step", 0)
